@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuimicAI Avançado 🧪</title>
+    <link rel="stylesheet" href="STYLES.CSS">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- Sidebar Menu -->
+        <aside class="sidebar-menu">
+            <h2 class="sidebar-title">Menu</h2>
+            <button class="menu-item active" id="topic-button" title="Estude tópicos de química">📚 Tópicos</button>
+            <button class="menu-item" id="profile-button" title="Veja seu progresso e estatísticas">👤 Perfil</button>
+            <button class="menu-item" id="config-button" title="Personalize sua experiência">⚙️ Configurações</button>
+            <button class="menu-item" id="help-button" title="Dicas e suporte">❓ Ajuda</button>
+            <button class="menu-item" id="achievements-button" title="Veja suas conquistas">🏆 Conquistas</button>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="main-content">
+
+            <!-- Header -->
+            <header class="chat-header">
+                <h1>QuimicAI Avançado 🧪</h1>
+                <p class="subtitle">Aprenda química em profundidade com perguntas guiadas e feedback detalhado.</p>
+                <div class="progress-bar-container" title="Seu progresso">
+                    <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+                </div>
+                <div class="notification-area" id="notification-area">
+                    <!-- Mensagens de alerta rápidas aparecerão aqui -->
+                </div>
+            </header>
+
+            <!-- Tab Content -->
+            <div class="tab-content-container">
+
+                <!-- Tópicos -->
+                <div id="topic-tab" class="tab-content active">
+                    <div class="conversation-display" id="conversation-display">
+                        <div class="placeholder-message">💬 Aqui aparecerão as mensagens do QuimicAI.</div>
+                    </div>
+                    <div class="choices-area" id="choices-area"></div>
+                    <div class="quick-actions">
+                    </div>
+                </div>
+
+                <!-- Perfil -->
+                <div id="profile-tab" class="tab-content">
+                    <div class="static-content-display" id="profile-content">
+                        <h2>Perfil do Aluno</h2>
+                        <div class="profile-avatar" title="Avatar do aluno">👨‍🎓</div>
+                        <ul>
+                            <li><strong>Progresso Geral:</strong> <span id="profile-progress">0%</span></li>
+                            <li><strong>Tópicos Estudados:</strong> <span id="profile-topics">Nenhum</span></li>
+                            <li><strong>Preferências:</strong> <span id="profile-preferences">Não definidas</span></li>
+                            <li><strong>Conquistas:</strong> <span id="profile-achievements">Nenhuma</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Configurações -->
+                <div id="config-tab" class="tab-content">
+                    <div class="static-content-display" id="config-content">
+                        <h2>Configurações</h2>
+                        <p>Personalize sua experiência de aprendizado:</p>
+                        <ul>
+                            <li><label><input type="checkbox" id="toggle-theme"> Alternar tema claro/escuro</label></li>
+                            <li><label><input type="range" id="animation-speed" min="0.1" max="1" step="0.1" value="0.3"> Velocidade das animações</label></li>
+                            <li><label><input type="checkbox" id="show-tips" checked> Ativar dicas visuais</label></li>
+                            <li><label><input type="checkbox" id="enable-sounds"> Sons de interação</label></li>
+                        </ul>
+                        <div class="color-picker">
+                            <label for="accent-color">Cor de destaque:</label>
+                            <input type="color" id="accent-color" value="#FF6F61">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajuda -->
+                <div id="help-tab" class="tab-content">
+                    <div class="static-content-display" id="help-content">
+                        <h2>Ajuda</h2>
+                        <p>Precisa de suporte? Aqui estão algumas informações úteis:</p>
+                        <ul>
+                            <li>💡 Como responder perguntas corretamente</li>
+                            <li>🔄 Como reiniciar a sessão</li>
+                            <li>🗂️ Como navegar entre abas</li>
+                            <li>📊 Entenda seu progresso e estatísticas</li>
+                            <li>📞 Suporte via chat ou email</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Conquistas -->
+                <div id="achievements-tab" class="tab-content">
+                    <div class="static-content-display" id="achievements-content">
+                        <h2>Conquistas</h2>
+                        <ul id="achievements-list">
+                            <li>🏅 Primeiro tópico estudado</li>
+                            <li>🎯 5 perguntas corretas seguidas</li>
+                            <li>🔥 Semana ativa de estudo</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="controls">
+                <button id="restart-button" class="action-button">🔄 Reiniciar</button>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

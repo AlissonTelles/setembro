@@ -1,0 +1,773 @@
+/* ========================================================
+    Variáveis de Cores e Estilos Globais
+    ======================================================== */
+:root {
+    --primary-bg: #121212; /* Fundo principal muito escuro */
+    --secondary-bg: #1e1e1e; /* Fundo secundário, como o app container */
+    --tertiary-bg: #2d2d2d; /* Fundo de componentes e cards */
+    --light-text: #e0e0e0; /* Cor de texto principal */
+    --medium-text: #a0a0a0; /* Cor de texto secundário e legendas */
+    --dark-text: #121212; /* Texto em fundos claros */
+    --accent-color: #00a183; /* Cor de destaque (teal) */
+    --accent-color-hover: #007c68; /* Variação para hover */
+    --error-red: #d32f2f;
+    --success-green: #43a047;
+    --border-color: #383838;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+    --border-radius-main: 16px;
+    --border-radius-small: 8px;
+    --transition-speed: 0.4s; /* Velocidade de transição mais suave */
+    --info-blue: #2962ff; /* Cor para notificações de informação (Reportar/Info) */
+    --primary-action: #FF6F61; /* Botão principal no Rodapé, ex: Iniciar Revisão */
+    --primary-action-hover: #e65c50; 
+}
+
+/* Tema Claro */
+body.light {
+    --primary-bg: #f0f2f5;
+    --secondary-bg: #ffffff;
+    --tertiary-bg: #e0e0e0;
+    --light-text: #333333;
+    --medium-text: #666666;
+    --dark-text: #ffffff;
+    --accent-color: #00796b;
+    --accent-color-hover: #004d40;
+    --border-color: #bdbdbd;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+    --info-blue: #2962ff;
+    --primary-action: #00796b; 
+    --primary-action-hover: #004d40;
+}
+
+/* ========================================================
+    Estilos Globais e Layout
+    ======================================================== */
+* {
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+    transition: background-color var(--transition-speed) ease-in-out,
+                color var(--transition-speed) ease-in-out,
+                border-color var(--transition-speed) ease-in-out,
+                transform 0.2s ease-in-out;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--primary-bg);
+    color: var(--light-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.app-container {
+    display: flex;
+    background-color: var(--secondary-bg);
+    border-radius: var(--border-radius-main);
+    box-shadow: 0 12px 40px var(--shadow-color);
+    width: 95%;
+    max-width: 1400px;
+    height: 95vh;
+    overflow: hidden;
+    flex-direction: row;
+}
+
+/* ========================================================
+    Menu Lateral
+    ======================================================== */
+.sidebar-menu {
+    width: 250px;
+    background-color: var(--tertiary-bg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-title {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin-top: 0;
+    margin-bottom: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.menu-item {
+    background-color: transparent;
+    border: none;
+    color: var(--medium-text);
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: var(--border-radius-small);
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    font-weight: 500;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background-color: var(--primary-bg);
+    color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.menu-item:hover {
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================================
+    Conteúdo Principal
+    ======================================================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    position: relative;
+}
+
+.chat-header {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.chat-header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    color: var(--light-text);
+    font-weight: 700;
+}
+
+.chat-header .subtitle {
+    margin-top: 8px;
+    color: var(--medium-text);
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+/* Barra de progresso */
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: var(--tertiary-bg);
+    border-radius: 5px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--accent-color);
+    transition: width 0.6s ease-out; /* Animação mais suave */
+}
+
+/* Notificações */
+.notification-area {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    padding: 12px 20px;
+    border-radius: var(--border-radius-small);
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.notification.hide {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.notification.success {
+    background-color: var(--success-green);
+    color: #fff;
+}
+
+.notification.info {
+    background-color: var(--accent-color);
+    color: var(--dark-text);
+}
+
+/* ========================================================
+    Abas
+    ======================================================== */
+.tab-content-container {
+    flex: 1;
+    position: relative;
+    overflow-y: auto;
+    padding-right: 16px;
+}
+
+.tab-content-container::-webkit-scrollbar {
+    width: 8px;
+}
+.tab-content-container::-webkit-scrollbar-thumb {
+    background-color: var(--tertiary-bg);
+    border-radius: 4px;
+}
+.tab-content-container::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.tab-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    padding-right: 16px;
+    overflow-y: auto;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+/* Animação para a transição de abas */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Conteúdo do Chat */
+.conversation-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message {
+    padding: 12px 18px;
+    border-radius: var(--border-radius-small);
+    max-width: 85%;
+    word-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    animation: messageIn 0.4s ease-out;
+}
+
+.quimicai-message {
+    background-color: var(--tertiary-bg);
+    color: var(--light-text);
+    align-self: flex-start;
+}
+
+.voce-message {
+    background-color: var(--accent-color);
+    color: var(--dark-text);
+    align-self: flex-end;
+}
+
+@keyframes messageIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.placeholder-message {
+    text-align: center;
+    color: var(--medium-text);
+    font-style: italic;
+    padding-top: 50px;
+}
+
+.choices-area {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.choice-button {
+    background-color: var(--tertiary-bg);
+    color: var(--light-text);
+    border: 1px solid var(--border-color);
+    padding: 14px 28px;
+    border-radius: var(--border-radius-small);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    font-weight: 500;
+}
+
+.choice-button:hover {
+    background-color: var(--accent-color);
+    color: var(--dark-text);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.choice-button:disabled {
+    background-color: var(--border-color);
+    color: var(--medium-text);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Botões de Ação Rápida */
+.quick-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.action-button {
+    background-color: var(--tertiary-bg);
+    color: var(--light-text);
+    border: 1px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: var(--border-radius-small);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    font-weight: 500;
+}
+
+.action-button:hover {
+    background-color: var(--accent-color-hover);
+    color: var(--dark-text);
+}
+
+.action-button:disabled {
+    background-color: var(--border-color);
+    color: var(--medium-text);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Área de Feedback (curtir/descurtir) após a mensagem do AI */
+.conversation-feedback {
+    display: none; /* Controlado por JS, começa oculto */
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-color);
+    width: 100%;
+    align-self: flex-start;
+}
+
+.conversation-feedback p {
+    margin: 0;
+    color: var(--medium-text);
+    font-size: 0.9rem;
+}
+
+.feedback-btn {
+    background-color: var(--tertiary-bg);
+    color: var(--medium-text);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 50%; /* Botões redondos para ícones */
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.feedback-btn:hover {
+    transform: scale(1.1);
+}
+
+.feedback-btn[data-rating="up"]:hover {
+    background-color: var(--success-green);
+    color: var(--dark-text);
+}
+
+.feedback-btn[data-rating="down"]:hover {
+    background-color: var(--error-red);
+    color: var(--dark-text);
+}
+
+.feedback-btn[data-rating="report"] {
+    color: var(--info-blue);
+}
+
+.feedback-btn[data-rating="report"]:hover {
+    background-color: var(--info-blue);
+    color: #fff;
+}
+
+
+/* Conteúdo Estático (Perfil, Config, Ajuda) */
+.static-content-display {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.static-content-display h2 {
+    color: var(--accent-color);
+    margin-top: 0;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.static-content-display ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.static-content-display ul li {
+    background-color: var(--tertiary-bg);
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: var(--border-radius-small);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Conquistas (Achievements) */
+#achievements-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+#achievements-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--tertiary-bg);
+    padding: 20px;
+    border-radius: var(--border-radius-small);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.unlocked-achievement {
+    border: 2px solid var(--success-green);
+    color: var(--light-text);
+    opacity: 1;
+}
+
+.locked-achievement {
+    border: 2px dashed var(--border-color);
+    color: var(--medium-text);
+    opacity: 0.6;
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.achievement-name {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* ========================================================
+   Estilos das Abas de Ferramentas e Revisão (NOVOS)
+   ======================================================== */
+
+/* Lista de botões de ferramenta (dentro de #tools-content) */
+.tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.tool-list li {
+    background: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+.tool-button {
+    background-color: var(--accent-color);
+    color: var(--dark-text);
+    border: none;
+    padding: 15px 30px;
+    border-radius: var(--border-radius-small);
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.tool-button:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.tool-output-area {
+    background-color: var(--tertiary-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: var(--border-radius-small);
+    min-height: 150px;
+}
+
+/* Estilo para Tabela Periódica/Cálculo (Simulado) */
+.periodic-table-mockup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.element-mockup {
+    background-color: var(--accent-color-hover);
+    color: var(--dark-text);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.element-details-area {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px dashed var(--medium-text);
+    border-radius: var(--border-radius-small);
+}
+
+/* Estilos da Revisão Rápida */
+#spaced-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--tertiary-bg);
+    padding: 15px 20px;
+    border-left: 5px solid var(--primary-action); /* Indicador visual de prioridade */
+    border-radius: var(--border-radius-small);
+    font-weight: 500;
+}
+
+.review-due {
+    background-color: var(--primary-action);
+    color: var(--dark-text);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.review-item-empty {
+    text-align: center;
+    padding: 20px;
+    color: var(--success-green);
+    background-color: var(--tertiary-bg);
+    border: 1px dashed var(--success-green);
+    border-radius: var(--border-radius-small);
+    font-style: italic;
+}
+
+
+/* Controles e Rodapé */
+.controls {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex; /* Para centralizar os botões */
+    justify-content: center;
+    gap: 15px; /* Espaçamento entre os botões */
+}
+
+/* Novo estilo para o botão principal de ação (ex: Iniciar Revisão) */
+.action-button.primary {
+    background-color: var(--primary-action);
+    color: var(--dark-text);
+    border: none;
+    font-weight: 700;
+}
+
+.action-button.primary:hover {
+    background-color: var(--primary-action-hover);
+    transform: translateY(-2px);
+}
+
+/* Novo estilo para botão secundário (ex: Histórico) */
+.action-button.secondary {
+    background-color: var(--tertiary-bg);
+    color: var(--light-text);
+    border: 1px solid var(--border-color);
+}
+
+.action-button.secondary:hover {
+    background-color: var(--border-color);
+}
+
+#restart-button {
+    background-color: var(--error-red);
+    color: #fff;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: var(--border-radius-small);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#restart-button:hover {
+    background-color: #b71c1c;
+}
+
+
+/* ========================================================
+    Responsividade
+    ======================================================== */
+@media (max-width: 900px) {
+    .app-container {
+        flex-direction: column;
+        height: 100vh;
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .sidebar-menu {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        overflow-x: auto; /* Permite rolar os botões horizontalmente se não couberem */
+    }
+    
+    .sidebar-menu::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .menu-item {
+        flex: 0 0 auto; /* Não se estica, ocupa apenas o necessário */
+        text-align: center;
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    
+    .menu-item:hover,
+    .menu-item.active {
+        transform: none; /* Remove a animação horizontal em telas pequenas */
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    /*
+  ESTILOS GERAIS PARA A ÁREA DE TÓPICOS
+*/
+.topics-container {
+    display: flex; /* Para organizar os botões lado a lado ou em grade */
+    flex-wrap: wrap;
+    gap: 20px; /* Espaço entre os botões */
+    justify-content: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/*
+  ESTILO PRINCIPAL DO BOTÃO DE TÓPICO
+*/
+.topic-button {
+    /* Design Básico */
+    background-color: #007bff; /* Azul vibrante */
+    color: white;
+    border: none;
+    border-radius: 12px; /* Cantos mais suaves e modernos */
+    padding: 15px 30px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 200px; /* Garante que todos tenham um tamanho razoável */
+
+    /* Efeitos Dinâmicos */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra 3D suave */
+    transition: all 0.3s ease; /* Transições suaves para efeitos */
+    transform: translateY(0); /* Posição inicial */
+}
+
+/*
+  EFEITO AO PASSAR O MOUSE (HOVER) - DINÂMICO
+*/
+.topic-button:hover {
+    background-color: #0056b3; /* Cor mais escura ao passar o mouse */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Sombra mais intensa */
+    transform: translateY(-3px); /* Levanta o botão levemente (efeito 3D) */
+}
+
+/*
+  EFEITO AO CLICAR (ACTIVE) - FEEDBACK TÁTIL
+*/
+.topic-button:active {
+    background-color: #004085; /* Cor mais escura ao clicar */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Reduz a sombra (efeito de "pressionado") */
+    transform: translateY(1px); /* Move o botão para baixo */
+}
+
+/*
+  OPCIONAL: Cores diferentes para cada tópico
+  (Se você usar um ID ou classe específica para cada um)
+*/
+.topic-button.fundamentos { background-color: #28a745; } /* Verde */
+.topic-button.ligacoes { background-color: #ffc107; color: #333; } /* Amarelo */
+.topic-button.reacoes { background-color: #dc3545; } /* Vermelho */
+.topic-button.termo { background-color: #17a2b8; } /* Ciano */
+.topic-button.eletro { background-color: #6f42c1; } /* Roxo */
+.topic-button.organica { background-color: #fd7e14; } /* Laranja */
+.topic-button.ambiental { background-color: #6c757d; } /* Cinza Escuro */
+.topic-button.nuclear { background-color: #20c997; } /* Verde Água */
+}
